@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Interno – Pré Análise de Crédito</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="Troféus - Melhores Corretores e Captadores 2026.png">
+
+  <!-- Fonte Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f3f5ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 120px; /* espaço por causa do header fixo */
+    }
+
+    /* ===============================
+       TOPO CENTRALIZADO (LOGO + LINKS)
+       =============================== */
+    .topbar {
+      width: 100%;
+      background: #ffffff;
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .topbar-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-area img {
+      height: 45px; /* Ajuste aqui o tamanho da logo */
+      object-fit: contain;
+    }
+
+    .menu-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .menu-links a {
+      font-size: 1.05em;
+      font-weight: 600;
+      color: #315cfd;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .menu-links a:hover {
+      color: #1d38b9;
+      transform: translateY(-1px);
+    }
+
+
+    /* ===============================
+       CONTEÚDO PRINCIPAL
+       =============================== */
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1a1a1a;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 480px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+      border-left: 6px solid #315cfd;
+    }
+
+    .info-row {
+      margin-bottom: 10px;
+      font-size: 1.05em;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+
+    /* BOTÃO */
+    #approveBtn {
+      width: 260px;
+      height: 70px;
+      border: 3px solid #315cfd;
+      border-radius: 45px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: white;
+      font-size: 1.3em;
+      font-weight: 600;
+      display: block;
+      margin: 40px auto 0 auto;
+    }
+
+    #approveBtn:hover {
+      background: #315cfd;
+      color: white;
+      font-size: 1.45em;
+    }
+
+    /* ANIMAÇÃO DE PROCESSAMENTO */
+    .processing {
+      animation: pulse 1s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(1);
+        background-color: white;
+      }
+      to {
+        transform: scale(1.05);
+        background-color: #e2e7ff;
+      }
+    }
+
+    /* RESULTADO */
+    #result {
+      margin-top: 25px;
+      font-size: 1.4em;
+      color: #2e7d32;
+      text-align: center;
+      display: none;
+      font-weight: 700;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===============================
+        TOPO CENTRALIZADO
+       =============================== -->
+  <header class="topbar">
+    <div class="topbar-content">
+
+      <!-- LOGO -->
+      <div class="logo-area">
+        <img src="1.2 Logo (4) (1).png" alt="Logo Zelo Imóveis">
+      </div>
+
+      <!-- LINKS -->
+      <nav class="menu-links">
+        <a href="https://www.zeloimoveis.com.br" target="_blank">Site Principal</a>
+        <a href="https://www.zeloimoveis.com.br/alugar" target="_blank">Alugar</a>
+        <a href="https://www.zeloimoveis.com.br/comprar" target="_blank">Comprar</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- ===============================
+        CONTEÚDO PRINCIPAL
+       =============================== -->
+
+  <h1>Painel Interno – Pré Análise de Crédito</h1>
+
+  <div class="card">
+    <div class="info-row"><span class="label">Cliente:</span> João da Silva (ID: 98427F)</div>
+    <div class="info-row"><span class="label">Tipo de Contrato:</span> Locação Residencial</div>
+    <div class="info-row"><span class="label">Imóvel:</span> Rua Aurora, 125 – Campinas/SP</div>
+    <div class="info-row"><span class="label">Valor Mensal:</span> R$ 2.850,00</div>
+    <div class="info-row"><span class="label">Status:</span> Em análise documental</div>
+
+    <button id="approveBtn">Analisar Cliente</button>
+
+    <div id="result">Cliente Aprovado ✔</div>
+  </div>
+
+  <!-- ===============================
+        SCRIPT DO BOTÃO
+       =============================== -->
+
+  <script>
+    const btn = document.getElementById("approveBtn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", () => {
+      btn.innerText = "Processando...";
+      btn.classList.add("processing");
+
+      setTimeout(() => {
+        btn.style.display = "none";
+        result.style.display = "block";
+      }, 1800);
+    });
+  </script>
+
+</body>
+</html>
